@@ -23,5 +23,7 @@ end)
     --    previewer = conf.file_previewer({}),
      --   sorter = conf.generic_sorter({}),
     --}):find()
-vim.keymap.set("n", "<leader>fl", "o<cmd>vimvim.api.nvim_buf_get_name(0)<Esc>")
+    --vim.keymap.set("n", "<leader>fm", "o<cmd>lua vim.api.nvim_buf_get_name()<Esc>")
+
+
 --"oif err != nil {<CR>}<Esc>Oreturn err<Esc>"}

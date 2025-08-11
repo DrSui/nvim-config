@@ -6,7 +6,7 @@ vim.opt.autoindent = true
 vim.opt.showcmd = true
 
 local map = vim.keymap.set
-map("n", "<leader>e", vim.cmd.Ex)
+map("n", "<leader>E", vim.cmd.Ex)
 map("n", "<leader>h", vim.cmd.noh)
 -- #'map("n", "<leader>bm", vim.cmd("s/^/#'"))
 vim.wo.relativenumber = true
@@ -16,7 +16,7 @@ vim.wo.relativenumber = true
 map("n", "<C-d>", "<C-d>zz")
 map("n", "<C-u>", "<C-u>zz")
 --map("n", "n", "nzzzv")
--- --map('x', '<C-_>', '<ESC><CMD>lua require("Comment.api").locked.toggle_linewise_op(vim.fn.visualmode())<CR>')
+-- --map('x', '<C-#>', '<ESC><CMD>lua require("Comment.api").locked.toggle_linewise_op(vim.fn.visualmode())<CR>')
 map("v", "J", ":m '>+1<CR>gv=gv")
 map("v", "K", ":m '<-2<CR>gv=gv")
 map("n", "N", "Nzzzv")

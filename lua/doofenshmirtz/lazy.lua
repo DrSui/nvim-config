@@ -26,6 +26,39 @@ require("lazy").setup({
             'rafamadriz/friendly-snippets' -- You can load friendly-snippets for more snippets
         },
     },
+    ---@type LazySpec
+    {
+      "mikavilpas/yazi.nvim",
+      -- event = "VeryLazy",
+      dependencies = {
+        -- check the installation instructions at
+        -- https://github.com/folke/snacks.nvim
+        "folke/snacks.nvim"
+      },
+      keys = {
+        -- 👇 in this section, choose your own keymappings!
+        {
+          -- Open in the current working directory
+          "<leader>e",
+          "<cmd>Yazi cwd<cr>",
+          desc = "Open the file manager in nvim's working directory",
+        }
+      },
+      ---@type YaziConfig | {}
+      opts = {
+        -- if you want to open yazi instead of netrw, see below for more info
+        open_for_directories = false,
+        keymaps = {
+          show_help = "<f1>",
+        },
+      },
+      -- -- 👇 if you use `open_for_directories=true`, this is recommended
+      -- init = function()
+      --   -- More details: https://github.com/mikavilpas/yazi.nvim/issues/802
+      --   -- vim.g.loaded_netrw = 1
+      --   vim.g.loaded_netrwPlugin = 1
+      -- end,
+    },
     {'nvim-telescope/telescope-ui-select.nvim' },
     --'{ryoppippi/sveltekit_inspector.vim'} maybe use later, opens nvim on the element u press
     {'mfussenegger/nvim-dap-python'},
@@ -65,7 +98,7 @@ require("lazy").setup({
         dependencies = { { 'nvim-lua/plenary.nvim' } }
     },
     {'feline-nvim/feline.nvim'},
-    'rcarriga/nvim-notify',
+    {'rcarriga/nvim-notify'},
     { "ellisonleao/gruvbox.nvim", priority = 1000 , config = true},
     {
         'rose-pine/neovim',
@@ -75,7 +108,7 @@ require("lazy").setup({
         end
     },
 
-    { 'nvim-treesitter/nvim-treesitter', version="v0.9.1", run = ':TSUpdate' },
+    { 'nvim-treesitter/nvim-treesitter', run = ':TSUpdate' },
 
     "nvim-lua/plenary.nvim", -- Make sure plenary is loaded
 

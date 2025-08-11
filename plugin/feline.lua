@@ -53,6 +53,7 @@ local GRUVBOX = {
 --
 function get_info()
     local infos = 0
+    local diagnostics = vim.diagnostic.get(0)
     for _, diagnostic in ipairs(diagnostics) do
         if diagnostic.severity == vim.diagnostic.severity.INFO then
             infos = infos + 1
@@ -62,6 +63,7 @@ function get_info()
 end
 function get_warns()
     local warns = 0
+    local diagnostics = vim.diagnostic.get(0)
     for _, diagnostic in ipairs(diagnostics) do
         if diagnostic.severity == vim.diagnostic.severity.WARN then
             warns = warns + 1
@@ -71,6 +73,7 @@ function get_warns()
 end
 function get_errors()
     local errors = 0
+    local diagnostics = vim.diagnostic.get(0)
     for _, diagnostic in ipairs(diagnostics) do
         if diagnostic.severity == vim.diagnostic.severity.ERROR then
             errors = errors + 1
